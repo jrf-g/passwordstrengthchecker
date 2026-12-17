@@ -52,15 +52,21 @@ public class StrengthCalculator {
                         .replace('5', 's')
                         .replace('7', 't')
                         .replace('$', 's');
+        int scoreClampMod = 0;
+        Boolean hasWordlistWord = false;
 
         for (String word : Wordlist.commonWords) {
 
             if (normalized.contains(
                     word.toLowerCase())) {
-
-                score -= 25;
+                scoreClampMod++;
+                hasWordlistWord = true;
             }
 
+        }
+
+        if (hasWordlistWord) {
+            score = Math.min(score, 28 - (int) Math.ceil(scoreClampMod / 2.0));
         }
 
         if (score < 0) {
